@@ -2239,3 +2239,5 @@ html body div[data-block-id="6adf0fbdce9ec26ac546051f"] .rail.arc{margin-top:0}
 @media (max-width:900px){html body div[data-block-id="6adf1e250902346eb30f3581"] p.lead > b{display:block;text-wrap:balance}}
 /* 소개 브랜드 스토리 모바일: 회색 상자·카드 양옆 여백을 줄여 글을 넓게 */
 @media (max-width:900px){html body .app-block .story-sec .bs-ch{padding:28px 10px!important}html body .app-block .story-sec .bs-card{padding:30px 18px}}
+/* 서비스 WHAT WE DO 모바일: 설명은 16px, 무료 상담 버튼 아래 여백을 위쪽(라벨 위)과 같게 */
+@media (max-width:900px){html body div[data-block-id="6adf1e010902346eb30f34ca"] .what .top{height:auto!important}html body div[data-block-id="6adf1e010902346eb30f34ca"] .what > .wrap + .wave{margin-top:70px!important}html body div[data-block-id="6adf1e010902346eb30f34ca"] .what .top p{font-size:16px}}
