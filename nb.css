@@ -2249,5 +2249,5 @@ html body div[data-block-id="6adf0fbdce9ec26ac546051f"] .rail.arc{margin-top:0}
   html body .app-block .cards.svc > div > p,html body .app-block .assure .qa .a li,html body .app-block .faq-rows > li,html body .app-block .curri p,html body .app-block .ticket p,html body .app-block a.card .desc,html body .app-block .ticket .perks li{font-size:15px!important;line-height:1.65}
   html body .app-block .svc-note,html body .app-block ul.career > li,html body .app-block .contact-side > p{font-size:14px!important}
 }
-/* 자동 줄 나누기 (PC·모바일 공통): 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한 단어만 남지 않게. 문구에 엔터를 덜 써도 되도록 */
-.app-block h1,.app-block h2,.app-block h3,.app-block .lead{text-wrap:balance}.app-block p:not(.lead),.app-block li{text-wrap:pretty}
+/* PC에서 넣은 엔터는 PC에서만: 모바일 본문에서는 엔터 줄바꿈을 무시하고 화면 폭에 맞춰 자동으로 줄을 나눔 (제목은 그대로, 서비스 플랜 카드 설명은 엔터 유지) */
+@media (max-width:900px){.app-block p:not(.cards p),.app-block li,.app-block dd{white-space:normal!important;text-wrap:pretty}.app-block p br,.app-block li br{display:none}}

@@ -275,6 +275,8 @@
     document.querySelectorAll('[data-count]').forEach(el => { if (once(el, 'c')) cio.observe(el); });
     document.querySelectorAll('canvas.sea').forEach(cv => { if (once(cv, 's')) sea(cv); });
     document.querySelectorAll('.vf-tc').forEach(tc => { if (once(tc, 't')) timecode(tc); });
+    // 본문 <br> 앞에 띄어쓰기를 넣어 둠: 모바일은 CSS로 <br>을 숨겨 PC 줄바꿈이 띄어쓰기로 바뀜
+    document.querySelectorAll('.app-block p br, .app-block li br').forEach(br => { if (once(br, 'sp')) br.before(' '); });
     // 식스샵이 공통 영역(메뉴·푸터·카톡 버튼)을 두 번 그리는 경우가 있어 마지막 하나만 보이게
     ['.nav', 'footer#contact', '.kakao-float'].forEach(sel => {
       const all = [...document.querySelectorAll(sel)];
