@@ -1771,7 +1771,7 @@ div[data-block-id] section.founder .fd-body ul{gap:2px;margin:6px 0 16px}
 div[data-block-id] section.founder .fd-body ul li{font-size:17.5px;line-height:1.7;padding-left:26px}
 div[data-block-id] section.founder .fd-body ul li::before{top:.55em}
 div[data-block-id] section.founder .fd-key{font-size:19px!important;line-height:1.7}
-@media (max-width:900px){div[data-block-id] section.founder .fd-body p{font-size:16px}div[data-block-id] section.founder .fd-body ul li{font-size:16px}div[data-block-id] section.founder .fd-key{font-size:17px!important}}
+@media (max-width:900px){div[data-block-id] section.founder .fd-body p{font-size:16px}div[data-block-id] section.founder .fd-body ul li{font-size:16px}div[data-block-id] section.founder .fd-key{font-size:16px!important}}
 /* AGENCY STORY 번호·소제목(01 —— 문제를 발견하다) 키움 */
 div[data-block-id] section.founder .fd-no{font-size:16.5px;letter-spacing:.02em;gap:16px}
 div[data-block-id] section.founder .fd-no i{width:52px;height:2px}
@@ -2243,3 +2243,9 @@ html body div[data-block-id="6adf0fbdce9ec26ac546051f"] .rail.arc{margin-top:0}
 @media (max-width:900px){html body div[data-block-id="6adf1e010902346eb30f34ca"] .what .top{height:auto!important}html body div[data-block-id="6adf1e010902346eb30f34ca"] .what > .wrap + .wave{margin-top:70px!important}html body div[data-block-id="6adf1e010902346eb30f34ca"] .what .top p{font-size:16px}}
 /* 클래스 모바일: 설명 16px, 커리큘럼 번호 칸 고정(제목·설명 세로줄 맞춤), 신청 상자 여백 줄임 */
 @media (max-width:900px){.cls .lead{font-size:16px;line-height:1.75;text-wrap:balance}.curri{margin-top:24px}.curri li{gap:12px;padding:16px 0}.curri i{flex:0 0 22px;font-size:13px;padding-top:4px}.curri b{font-size:17px}.curri p{font-size:15px;line-height:1.65;margin-top:2px}.ticket{padding:28px 22px;border-radius:24px}.ticket b{font-size:20px}.ticket p{font-size:15px;max-width:none}}
+/* 모바일 글자 크기 통일: 섹션 설명 16px · 카드/목록 본문 15px · 보조 안내 14px */
+@media (max-width:900px){
+  html body .app-block p.lead,html body .app-block .hero-a .sub,html body .app-block .svc-head > p,html body .app-block .promise-band > .wrap > p,html body .app-block .fd-key,html body .app-block ul > li > p{font-size:16px!important;line-height:1.7}
+  html body .app-block .cards.svc > div > p,html body .app-block .assure .qa .a li,html body .app-block .faq-rows > li,html body .app-block .curri p,html body .app-block .ticket p,html body .app-block a.card .desc,html body .app-block .ticket .perks li{font-size:15px!important;line-height:1.65}
+  html body .app-block .svc-note,html body .app-block ul.career > li,html body .app-block .contact-side > p{font-size:14px!important}
+}
