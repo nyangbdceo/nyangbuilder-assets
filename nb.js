@@ -294,6 +294,25 @@
         n.replaceWith(frag);
       });
     });
+    // 모바일 전용 문구·줄바꿈 (nb-mobile.js): 글자가 같으면 원래 서식은 두고 줄만 나누고, 글자가 다르면 모바일 문구로 바꿈
+    const MOB = window.NB_MOBILE || {};
+    if (window.matchMedia('(max-width:900px)').matches && Object.keys(MOB).length) {
+      document.querySelectorAll('.app-block h1, .app-block h2, .app-block h3, .app-block p, .app-block li').forEach(el => {
+        if (el.dataset.nbmob) return;
+        const key = el.textContent.replace(/\s+/g, '');
+        const lines = MOB[key]; if (!lines) return;
+        el.dataset.nbmob = '1';
+        if (lines.join('').replace(/\s+/g, '') === key) {
+          const cuts = []; let acc = 0;
+          lines.slice(0, -1).forEach(l => { acc += l.replace(/\s+/g, '').length; cuts.push(acc); });
+          const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let cnt = 0; const pts = []; let n;
+          while ((n = w.nextNode())) for (let i = 0; i < n.nodeValue.length; i++) { if (/\s/.test(n.nodeValue[i])) continue; cnt++; if (cuts.includes(cnt)) pts.push([n, i + 1]); }
+          pts.reverse().forEach(([node, off]) => { const after = node.splitText(off); const b = document.createElement('br'); b.className = 'mbr'; b.dataset.nbsp = '1'; after.before(b); after.nodeValue = after.nodeValue.replace(/^\s+/, ''); });
+        } else {
+          el.innerHTML = lines.map(l => l.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))).join('<br class="mbr" data-nbsp="1">');
+        }
+      });
+    }
     // 모바일 전용 줄바꿈: 문구에 || 를 쓰면 모바일에서만 줄이 바뀌고 PC에서는 아무것도 안 보임 (띄어쓰기도 안 생김)
     document.querySelectorAll('.app-block p, .app-block li, .app-block h1, .app-block h2, .app-block h3, .app-block dd').forEach(el => {
       if (!el.textContent.includes('||')) return;
