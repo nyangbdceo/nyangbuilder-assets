@@ -276,7 +276,24 @@
     document.querySelectorAll('canvas.sea').forEach(cv => { if (once(cv, 's')) sea(cv); });
     document.querySelectorAll('.vf-tc').forEach(tc => { if (once(tc, 't')) timecode(tc); });
     // 본문 <br> 앞에 띄어쓰기를 넣어 둠: 모바일은 CSS로 <br>을 숨겨 PC 줄바꿈이 띄어쓰기로 바뀜
-    document.querySelectorAll('.app-block p br, .app-block li br').forEach(br => { if (once(br, 'sp')) br.before(' '); });
+    document.querySelectorAll('.app-block p br, .app-block li br').forEach(br => {
+      if (!once(br, 'sp')) return;
+      // 문장이 끝난 자리(. ? !)의 줄바꿈은 모바일에서도 살림
+      const prev = br.previousSibling, t = prev && (prev.nodeType === 3 ? prev.nodeValue : prev.textContent);
+      if (t && /[.?!。]\s*$/.test(t)) br.classList.add('sbr');
+      br.before(' ');
+    });
+    // 엔터(줄바꿈 문자)도 문장 끝(. ? !) 뒤에 있으면 모바일에서 살림: <br class="sbr">로 바꿈 (PC 모양은 같음)
+    document.querySelectorAll('.app-block p, .app-block li').forEach(el => {
+      if (!once(el, 'nl')) return;
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const nodes = [];
+      while (w.nextNode()) if (/[.?!]\s*\n/.test(w.currentNode.nodeValue)) nodes.push(w.currentNode);
+      nodes.forEach(n => {
+        const parts = n.nodeValue.split(/(?<=[.?!])[ \t]*\n/); const frag = document.createDocumentFragment();
+        parts.forEach((t, i) => { if (i) { frag.append(' '); const b = document.createElement('br'); b.className = 'sbr'; b.dataset.nbsp = '1'; frag.append(b); } frag.append(t); });
+        n.replaceWith(frag);
+      });
+    });
     // 모바일 전용 줄바꿈: 문구에 || 를 쓰면 모바일에서만 줄이 바뀌고 PC에서는 띄어쓰기로 보임
     document.querySelectorAll('.app-block p, .app-block li, .app-block h1, .app-block h2, .app-block h3, .app-block dd').forEach(el => {
       if (!el.textContent.includes('||')) return;

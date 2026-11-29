@@ -2254,3 +2254,6 @@ html body div[data-block-id="6adf0fbdce9ec26ac546051f"] .rail.arc{margin-top:0}
 /* 모바일 전용 줄바꿈(||): PC에서는 숨기고, 모바일에서만 줄을 바꿈 */
 br.mbr{display:none}
 @media (max-width:900px){html body .app-block br.mbr{display:inline!important}}
+/* 모바일 정렬: 제목·설명은 줄 길이를 고르게(PC는 그대로) */
+@media (max-width:900px){html body .app-block h1,html body .app-block h2,html body .app-block h3,html body .app-block p.lead,html body .app-block .hero .sub,html body .app-block .svc-head > p{text-wrap:balance}}
+@media (max-width:900px){html body .app-block p br.sbr,html body .app-block li br.sbr{display:inline!important}}
