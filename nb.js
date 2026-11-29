@@ -294,14 +294,14 @@
         n.replaceWith(frag);
       });
     });
-    // 모바일 전용 줄바꿈: 문구에 || 를 쓰면 모바일에서만 줄이 바뀌고 PC에서는 띄어쓰기로 보임
+    // 모바일 전용 줄바꿈: 문구에 || 를 쓰면 모바일에서만 줄이 바뀌고 PC에서는 아무것도 안 보임 (띄어쓰기도 안 생김)
     document.querySelectorAll('.app-block p, .app-block li, .app-block h1, .app-block h2, .app-block h3, .app-block dd').forEach(el => {
       if (!el.textContent.includes('||')) return;
       const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const nodes = [];
       while (w.nextNode()) if (w.currentNode.nodeValue.includes('||')) nodes.push(w.currentNode);
       nodes.forEach(n => {
         const parts = n.nodeValue.split('||'); const frag = document.createDocumentFragment();
-        parts.forEach((t, i) => { if (i) { frag.append(' '); const b = document.createElement('br'); b.className = 'mbr'; frag.append(b); } frag.append(t.replace(/^ /, '')); });
+        parts.forEach((t, i) => { if (i) { const b = document.createElement('br'); b.className = 'mbr'; b.dataset.nbsp = '1'; frag.append(b); } frag.append(t); });
         n.replaceWith(frag);
       });
     });
