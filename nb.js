@@ -276,7 +276,7 @@
     document.querySelectorAll('canvas.sea').forEach(cv => { if (once(cv, 's')) sea(cv); });
     document.querySelectorAll('.vf-tc').forEach(tc => { if (once(tc, 't')) timecode(tc); });
     // 본문 <br> 앞에 띄어쓰기를 넣어 둠: 모바일은 CSS로 <br>을 숨겨 PC 줄바꿈이 띄어쓰기로 바뀜
-    document.querySelectorAll('.app-block p br, .app-block li br').forEach(br => {
+    document.querySelectorAll('.app-block p br, .app-block li br, .app-block h1 br, .app-block h2 br, .app-block h3 br').forEach(br => {
       if (!once(br, 'sp')) return;
       // 문장이 끝난 자리(. ? !)의 줄바꿈은 모바일에서도 살림
       const prev = br.previousSibling, t = prev && (prev.nodeType === 3 ? prev.nodeValue : prev.textContent);
