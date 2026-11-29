@@ -2261,3 +2261,6 @@ br.mbr{display:none}
 
 /* 소개 마지막 문구: 모바일에서 제목과 설명 사이 살짝 여백 */
 @media (max-width:900px){html body .app-block h2.start-kr + p{margin-top:14px!important}}
+
+/* 메인 5건 카드 체크 문구: 모바일에서 한 줄 유지 */
+@media (max-width:900px){html body .app-block[data-block-id="6adf0fb60902346eb30ee5b8"] .assure .qa .a li{white-space:nowrap!important;font-size:clamp(13px,3.9vw,15px)!important}}
