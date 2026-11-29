@@ -277,6 +277,17 @@
     document.querySelectorAll('.vf-tc').forEach(tc => { if (once(tc, 't')) timecode(tc); });
     // 본문 <br> 앞에 띄어쓰기를 넣어 둠: 모바일은 CSS로 <br>을 숨겨 PC 줄바꿈이 띄어쓰기로 바뀜
     document.querySelectorAll('.app-block p br, .app-block li br').forEach(br => { if (once(br, 'sp')) br.before(' '); });
+    // 모바일 전용 줄바꿈: 문구에 || 를 쓰면 모바일에서만 줄이 바뀌고 PC에서는 띄어쓰기로 보임
+    document.querySelectorAll('.app-block p, .app-block li, .app-block h1, .app-block h2, .app-block h3, .app-block dd').forEach(el => {
+      if (!el.textContent.includes('||')) return;
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const nodes = [];
+      while (w.nextNode()) if (w.currentNode.nodeValue.includes('||')) nodes.push(w.currentNode);
+      nodes.forEach(n => {
+        const parts = n.nodeValue.split('||'); const frag = document.createDocumentFragment();
+        parts.forEach((t, i) => { if (i) { frag.append(' '); const b = document.createElement('br'); b.className = 'mbr'; frag.append(b); } frag.append(t.replace(/^ /, '')); });
+        n.replaceWith(frag);
+      });
+    });
     // 식스샵이 공통 영역(메뉴·푸터·카톡 버튼)을 두 번 그리는 경우가 있어 마지막 하나만 보이게
     ['.nav', 'footer#contact', '.kakao-float'].forEach(sel => {
       const all = [...document.querySelectorAll(sel)];
