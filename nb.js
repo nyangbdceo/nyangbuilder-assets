@@ -297,7 +297,7 @@
     // 모바일 전용 문구·줄바꿈 (nb-mobile.js): 글자가 같으면 원래 서식은 두고 줄만 나누고, 글자가 다르면 모바일 문구로 바꿈. 빈 줄("")은 한 줄 띄움
     const MOB = window.NB_MOBILE || {};
     if (window.matchMedia('(max-width:900px)').matches && Object.keys(MOB).length) {
-      document.querySelectorAll('.app-block h1, .app-block h2, .app-block h3, .app-block p, .app-block li').forEach(el => {
+      document.querySelectorAll('.app-block h1, .app-block h2, .app-block h3, .app-block p, .app-block li, .app-block .ticket > b').forEach(el => {
         if (el.dataset.nbmob) return;
         const key = el.textContent.replace(/\s+/g, '');
         const lines = MOB[key]; if (!lines) return;
@@ -307,7 +307,15 @@
           lines.slice(0, -1).forEach(l => { acc += l.replace(/\s+/g, '').length; cuts.push(acc); });
           const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let cnt = 0; const pts = []; let n;
           while ((n = w.nextNode())) for (let i = 0; i < n.nodeValue.length; i++) { if (/\s/.test(n.nodeValue[i])) continue; cnt++; cuts.forEach(c => { if (c === cnt) pts.push([n, i + 1]); }); }
-          pts.reverse().forEach(([node, off]) => { const after = node.splitText(off); const b = document.createElement('br'); b.className = 'mbr'; b.dataset.nbsp = '1'; after.before(b); after.nodeValue = after.nodeValue.replace(/^\s+/, ''); });
+          pts.reverse().forEach(([node, off]) => {
+            const b = document.createElement('br'); b.className = 'mbr'; b.dataset.nbsp = '1';
+            // 줄 끝이 굵은 글씨 등 안쪽 끝이면 그 바깥에서 줄을 바꿈 (안에 두면 다음 글이 같은 줄에 붙음)
+            if (off >= node.nodeValue.replace(/\s+$/, '').length) {
+              let t = node; while (t.parentNode !== el && !t.nextSibling) t = t.parentNode;
+              if (t !== node) { t.after(b); return; }
+            }
+            const after = node.splitText(off); after.before(b); after.nodeValue = after.nodeValue.replace(/^\s+/, '');
+          });
         } else {
           el.innerHTML = lines.map(l => l.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))).join('<br class="mbr" data-nbsp="1">');
         }
