@@ -2271,3 +2271,5 @@ br.mbr{display:none}
 @media (max-width:900px){html body .app-block[data-block-id="6adf1e23a0fe226093b142e9"] h1>span{display:inline!important}html body .app-block[data-block-id="6adf1e23a0fe226093b142e9"] h1>span:first-child::after{content:" "}}
 /* 클래스 커리큘럼 목록: 모바일에서 오른쪽 여백을 왼쪽만큼 */
 @media (max-width:900px){html body .app-block ul.curri>li>div{padding-right:18px!important}}
+/* 클래스 오픈 알림 동의 문구: 모바일 한 줄 */
+@media (max-width:900px){html body .app-block[data-block-id="6adf1e31ce9ec26ac5465658"] label.agree{white-space:nowrap!important}}

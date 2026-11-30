@@ -313,6 +313,8 @@
         }
       });
     }
+    // 클래스 오픈 알림 동의 문구: 모바일에서 '오픈' 빼고 한 줄로
+    if (window.matchMedia('(max-width:900px)').matches) document.querySelectorAll('label.agree').forEach(l => l.childNodes.forEach(n => { if (n.nodeType === 3 && n.nodeValue.includes('오픈 안내')) n.nodeValue = n.nodeValue.replace('오픈 안내', '안내'); }));
     // 모바일 전용 줄바꿈: 문구에 || 를 쓰면 모바일에서만 줄이 바뀌고 PC에서는 아무것도 안 보임 (띄어쓰기도 안 생김)
     document.querySelectorAll('.app-block p, .app-block li, .app-block h1, .app-block h2, .app-block h3, .app-block dd').forEach(el => {
       if (!el.textContent.includes('||')) return;
