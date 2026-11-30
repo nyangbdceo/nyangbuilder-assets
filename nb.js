@@ -333,7 +333,7 @@
     });
     document.querySelectorAll('.nav').forEach(n => { if (once(n, 'n')) navInit(n); });
     document.querySelectorAll('.rail').forEach(rail => { if (rail.children.length && once(rail, 'rail')) arc(rail); });
-    // 카톡 후기: 모바일 가로 슬라이드를 3.5초마다 다음 장으로 (손으로 넘기면 잠깐 멈춤)
+    // 카톡 후기: 모바일 가로 슬라이드를 2.5초마다 다음 장으로 (손으로 넘기면 잠깐 멈춤)
     document.querySelectorAll('.kt-grid').forEach(g => {
       if (calm || !once(g, 'kt')) return;
       let hold = 0;
@@ -350,7 +350,7 @@
         g.scrollTo({ left: next, behavior: 'smooth' });
         // 부드러운 이동이 막힌 브라우저에서는 바로 이동
         setTimeout(() => { if (g.scrollLeft === from) g.scrollLeft = next; }, 700);
-      }, 3500);
+      }, 2500);
     });
     // 제작 가능 일정 점 (data-left / data-total 은 블록 설정값, 달은 오늘 날짜로 자동)
     document.querySelectorAll('[data-slots]').forEach(el => {
