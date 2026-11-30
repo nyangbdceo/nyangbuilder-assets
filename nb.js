@@ -321,6 +321,21 @@
         }
       });
     }
+    // 사파리: 글 폭에 맞춰 줄어드는 칸(카드·굵은 글씨 묶음)에서 정해 둔 줄이 한 번 더 꺾이는 문제
+    // → 한 줄로 늘어놨을 때 폭 +2px 를 너비로 잡아 줌 (max-width:100% 라 좁은 폰에선 원래대로 줄바꿈)
+    const fitMob = () => document.querySelectorAll('[data-nbmob]').forEach(el => {
+      const box = [el, ...[...el.querySelectorAll('*')].filter(x => x.querySelector('br.mbr') && getComputedStyle(x).display.startsWith('inline-'))];
+      box.forEach(x => { x.style.width = ''; x.style.maxWidth = ''; });
+      box.reverse().forEach(x => {
+        const c = x.cloneNode(true); c.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;width:auto;max-width:none';
+        x.parentElement.append(c); const nat = c.getBoundingClientRect().width; c.remove();
+        x.style.width = Math.ceil(nat) + 2 + 'px'; x.style.maxWidth = '100%';
+      });
+    });
+    if (document.querySelector('[data-nbmob]')) {
+      fitMob(); document.fonts && document.fonts.ready.then(fitMob);
+      let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fitMob, 150); });
+    }
     // 모바일 메뉴 한글: 글자를 나눠 네 글자 폭에 양쪽 정렬 ('소 개')
     document.querySelectorAll('.m-menu > a:not(.m-contact) small').forEach(s => {
       const t = s.firstChild; if (!t || t.nodeType !== 3 || !t.nodeValue.trim()) return;
