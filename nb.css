@@ -2299,3 +2299,22 @@ html body .app-block[data-block-id="6adf10aba0fe226093b0f780"] p.sub[data-nbmob]
 .faq-board .faq-cta a{min-width:184px;justify-content:center}
 /* 클래스 > 홈페이지 탭(모바일): 배지·제목·설명 가운데 정렬, 커리큘럼은 왼쪽 그대로 */
 @media (max-width:900px){#web .shop-card > div:not(.book-mock){text-align:center}#web .shop-card > div:not(.book-mock) > h2,#web .shop-card > div:not(.book-mock) > .lead{margin-left:auto;margin-right:auto}#web .shop-card .curri{text-align:left}}
+/* 상품 상세(모바일): 상품 이미지와 상품명 사이 여백 줄이고, 목차 탭은 맨 위에 붙게 */
+@media (max-width:900px){
+  .pd-tabs{top:0}
+  [data-section-id="6adb3e5417fb0eda57c16f51"] .pig-root{padding-bottom:0!important}
+  [data-section-id="6adb3e5417fb0eda57c16f51"] .pi-wrapper{padding-top:0!important}
+  [data-section-id="6adb3e5417fb0eda57c16f51"] .block-type-group{padding-top:24px!important}
+}
+/* 상품 상세 '이런 대표님' 카드(모바일): 말풍선은 위에 가로로 길게, 아래에 작은 사람 + 설명 */
+@media (max-width:900px){
+  html body [data-block-id] .eb .eb-who li,html body [data-block-id] .eb .eb-who li:nth-child(even){display:grid;grid-template-columns:100px 1fr;grid-template-areas:"b b" "i c";align-items:end;column-gap:12px;row-gap:0;min-height:0;padding:20px 18px 0}
+  html body [data-block-id] .eb .eb-who li:nth-child(even){grid-template-columns:1fr 100px;grid-template-areas:"b b" "c i"}
+  html body [data-block-id] .eb .eb-who li > div{display:contents}
+  html body [data-block-id] .eb .eb-who .bub{grid-area:b;display:block;position:relative;margin-bottom:12px;padding:14px 18px;border-radius:16px;font-size:15.5px;line-height:1.5;text-align:left}
+  html body [data-block-id] .eb .eb-who .bub::before,html body [data-block-id] .eb .eb-who li:nth-child(even) .bub::before{top:100%;bottom:auto;left:40px;right:auto;margin-top:0;border-width:10px 9px 0;border-color:#EEF4FF transparent transparent}
+  html body [data-block-id] .eb .eb-who li:nth-child(even) .bub::before{left:auto;right:40px}
+  html body [data-block-id] .eb .eb-who img{grid-area:i;width:100px;height:100px;margin:0 0 -12px}
+  html body [data-block-id] .eb .eb-who small{grid-area:c;align-self:center;margin:0;padding:0 0 4px;font-size:13px;line-height:1.5;text-align:left}
+  html body [data-block-id] .eb .eb-who li:nth-child(even) small{text-align:right}
+}
