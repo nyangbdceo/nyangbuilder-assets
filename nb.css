@@ -2267,8 +2267,6 @@ br.mbr{display:none}
 
 /* 마지막 문구(메인·소개): 모바일에서 정한 줄 그대로, 좁으면 글자만 작게 */
 @media (max-width:900px){html body .app-block .start h2.start-kr,html body .app-block .start h2.start-kr + p{white-space:nowrap!important;font-size:clamp(15px,5.2vw,21px)!important}}
-/* 소개 첫 제목: 모바일에서 '좋은 광고는 / 기업을 이해하는 데서 / 시작됩니다.' */
-@media (max-width:900px){html body .app-block[data-block-id="6adf1e23a0fe226093b142e9"] h1>span{display:inline!important}html body .app-block[data-block-id="6adf1e23a0fe226093b142e9"] h1>span:first-child::after{content:" "}}
 /* 클래스 커리큘럼 목록: 모바일에서 오른쪽 여백을 왼쪽만큼 */
 @media (max-width:900px){html body .app-block ul.curri>li>div{padding-right:18px!important}}
 /* 클래스 오픈 알림 동의 문구: 모바일 한 줄 */
