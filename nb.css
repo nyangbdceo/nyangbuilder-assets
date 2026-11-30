@@ -2292,3 +2292,4 @@ br.mbr{display:none}
 @media (max-width:900px){html body [data-block-id="6adf0fc30902346eb30ee5f9"] a > b{white-space:nowrap;font-size:clamp(15px,calc((100vw - 116px) * .077),22px)!important}}
 @media (max-width:900px){html body .app-block[data-block-id="6adf0fb821796c93dd8ba888"] p.lead[data-nbmob]{font-size:clamp(13px,calc((100vw - 54px) * .0592),16.5px)!important}
 html body .app-block[data-block-id="6adf10aba0fe226093b0f780"] p.sub[data-nbmob]{font-size:clamp(13px,calc((100vw - 48px) * .0472),16px)!important}}
+@media (min-width:701px){.kt-grid .kt-dup{display:none!important}}

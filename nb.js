@@ -329,6 +329,8 @@
       box.reverse().forEach(x => {
         const c = x.cloneNode(true); c.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;width:auto;max-width:none';
         x.parentElement.append(c); const nat = c.getBoundingClientRect().width; c.remove();
+        // 글 폭에 딱 맞게 줄어든 칸만 (넓은 칸까지 잡으면 가운데 정렬이 왼쪽으로 쏠림)
+        if (x.getBoundingClientRect().width > nat + 1) return;
         x.style.width = Math.ceil(nat) + 2 + 'px'; x.style.maxWidth = '100%';
       });
     });
@@ -368,6 +370,11 @@
       if (calm || !once(g, 'kt')) return;
       let hold = 0, busy = false;
       ['touchstart', 'pointerdown', 'wheel'].forEach(ev => g.addEventListener(ev, () => { hold = Date.now() + 6000; }, { passive: true }));
+      // 끝없이 이어 보이게 (모바일만): 카드 복제본을 앞뒤에 붙이고, 복제본에 닿으면 같은 원본 자리로 몰래 옮김
+      const org = [...g.children], n = org.length, loop = matchMedia('(max-width:700px)').matches && n > 1;
+      const dup = () => org.map(c => { const k = c.cloneNode(true); k.classList.remove('reveal'); k.classList.add('kt-dup'); k.setAttribute('aria-hidden', 'true'); return k; });
+      if (loop) { g.prepend(...dup()); g.append(...dup()); }
+      const base = loop ? n : 0;
       const cs = [...g.children];
       // 카드 i를 가운데에 두는 scrollLeft (scale 애니메이션과 무관하게 중심 기준)
       const at = i => { const c = cs[i].getBoundingClientRect(), r = g.getBoundingClientRect();
@@ -375,21 +382,24 @@
       const cur = () => { let best = 0, d = 1e9; cs.forEach((_, i) => { const x = Math.abs(at(i) - g.scrollLeft); if (x < d) { d = x; best = i; } }); return best; };
       const go = (to, ms) => {
         const from = g.scrollLeft, snap = g.style.scrollSnapType, t0 = performance.now();
-        if (!ms) { g.scrollLeft = to; return; }
+        if (!ms) { g.style.scrollSnapType = 'none'; g.scrollLeft = to; requestAnimationFrame(() => { g.style.scrollSnapType = snap; }); return; }
         busy = true; g.style.scrollSnapType = 'none';
         const tick = now => { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
           g.scrollLeft = from + (to - from) * e;
-          if (k < 1) requestAnimationFrame(tick); else { g.style.scrollSnapType = snap; busy = false; } };
+          if (k < 1) requestAnimationFrame(tick); else { g.style.scrollSnapType = snap; busy = false; wrap(); } };
         requestAnimationFrame(tick);
       };
-      const center = () => { if (Date.now() >= hold && cs.length > 2 && g.scrollWidth - g.clientWidth > 5) go(at(1), 0); };
+      const wrap = () => { if (!loop) return; const i = cur(); if (i < n) go(at(i + n), 0); else if (i >= 2 * n) go(at(i - n), 0); };
+      let st; g.addEventListener('scroll', () => { if (busy) return; clearTimeout(st); st = setTimeout(wrap, 160); }, { passive: true });
+      const center = () => { if (Date.now() >= hold && cs.length > 2 && g.scrollWidth - g.clientWidth > 5) go(at(base + 1), 0); };
       center(); window.addEventListener('load', center, { once: true }); setTimeout(center, 800);
       const id = setInterval(() => {
         if (!g.isConnected) return clearInterval(id);
         // 화면 폭 대신 실제로 옆으로 넘칠 때만 (식스샵 편집기의 모바일 미리보기에서도 돌게)
         if (busy || g.scrollWidth - g.clientWidth < 5 || Date.now() < hold || cs.length < 2) return;
-        const i = cur();
-        go(at(i >= cs.length - 1 ? 0 : i + 1), 420);
+        let i = cur();
+        if (loop && i >= 2 * n - 1) { go(at(i - n), 0); i -= n; }
+        go(at(!loop && i >= cs.length - 1 ? 0 : i + 1), 420);
       }, 2000);
     });
     // 제작 가능 일정 점 (data-left / data-total 은 블록 설정값, 달은 오늘 날짜로 자동)
