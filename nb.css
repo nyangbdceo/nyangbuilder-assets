@@ -2297,3 +2297,5 @@ html body .app-block[data-block-id="6adf10aba0fe226093b0f780"] p.sub[data-nbmob]
 @media (max-width:900px){html body div[data-block-id="6adf1e010902346eb30f34ca"] .cards.svc > .best{margin:44px 0 0}}
 /* FAQ 아래 두 버튼 폭 맞춤 */
 .faq-board .faq-cta a{min-width:184px;justify-content:center}
+/* 클래스 > 홈페이지 탭(모바일): 배지·제목·설명 가운데 정렬, 커리큘럼은 왼쪽 그대로 */
+@media (max-width:900px){#web .shop-card > div:not(.book-mock){text-align:center}#web .shop-card > div:not(.book-mock) > h2,#web .shop-card > div:not(.book-mock) > .lead{margin-left:auto;margin-right:auto}#web .shop-card .curri{text-align:left}}
