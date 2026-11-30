@@ -348,24 +348,34 @@
     });
     document.querySelectorAll('.nav').forEach(n => { if (once(n, 'n')) navInit(n); });
     document.querySelectorAll('.rail').forEach(rail => { if (rail.children.length && once(rail, 'rail')) arc(rail); });
-    // 카톡 후기: 모바일 가로 슬라이드를 2.5초마다 다음 장으로 (손으로 넘기면 잠깐 멈춤)
+    // 카톡 후기: 모바일 가로 슬라이드. 가운데 장부터 보여 주고 2초마다 다음 장으로 빠르게 (손으로 넘기면 잠깐 멈춤)
     document.querySelectorAll('.kt-grid').forEach(g => {
       if (calm || !once(g, 'kt')) return;
-      let hold = 0;
+      let hold = 0, busy = false;
       ['touchstart', 'pointerdown', 'wheel'].forEach(ev => g.addEventListener(ev, () => { hold = Date.now() + 6000; }, { passive: true }));
+      const cs = [...g.children];
+      // 카드 i를 가운데에 두는 scrollLeft (scale 애니메이션과 무관하게 중심 기준)
+      const at = i => { const c = cs[i].getBoundingClientRect(), r = g.getBoundingClientRect();
+        return Math.max(0, Math.min(g.scrollWidth - g.clientWidth, g.scrollLeft + c.left + c.width / 2 - r.left - g.clientWidth / 2)); };
+      const cur = () => { let best = 0, d = 1e9; cs.forEach((_, i) => { const x = Math.abs(at(i) - g.scrollLeft); if (x < d) { d = x; best = i; } }); return best; };
+      const go = (to, ms) => {
+        const from = g.scrollLeft, snap = g.style.scrollSnapType, t0 = performance.now();
+        if (!ms) { g.scrollLeft = to; return; }
+        busy = true; g.style.scrollSnapType = 'none';
+        const tick = now => { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+          g.scrollLeft = from + (to - from) * e;
+          if (k < 1) requestAnimationFrame(tick); else { g.style.scrollSnapType = snap; busy = false; } };
+        requestAnimationFrame(tick);
+      };
+      const center = () => { if (Date.now() >= hold && cs.length > 2 && g.scrollWidth - g.clientWidth > 5) go(at(1), 0); };
+      center(); window.addEventListener('load', center, { once: true }); setTimeout(center, 800);
       const id = setInterval(() => {
         if (!g.isConnected) return clearInterval(id);
         // 화면 폭 대신 실제로 옆으로 넘칠 때만 (식스샵 편집기의 모바일 미리보기에서도 돌게)
-        const end = g.scrollWidth - g.clientWidth;
-        if (end < 5 || Date.now() < hold || g.children.length < 2) return;
-        const step = g.children[1].offsetLeft - g.children[0].offsetLeft;
-        // 끝에 닿았을 때만 처음으로 (스냅 때문에 한 칸이 딱 안 떨어져도 마지막 장까지 보여 줌)
-        const next = g.scrollLeft >= end - 5 ? 0 : Math.min(end, g.scrollLeft + step);
-        const from = g.scrollLeft;
-        g.scrollTo({ left: next, behavior: 'smooth' });
-        // 부드러운 이동이 막힌 브라우저에서는 바로 이동
-        setTimeout(() => { if (g.scrollLeft === from) g.scrollLeft = next; }, 700);
-      }, 2500);
+        if (busy || g.scrollWidth - g.clientWidth < 5 || Date.now() < hold || cs.length < 2) return;
+        const i = cur();
+        go(at(i >= cs.length - 1 ? 0 : i + 1), 420);
+      }, 2000);
     });
     // 제작 가능 일정 점 (data-left / data-total 은 블록 설정값, 달은 오늘 날짜로 자동)
     document.querySelectorAll('[data-slots]').forEach(el => {
