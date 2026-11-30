@@ -321,22 +321,29 @@
         }
       });
     }
-    // 사파리: 글 폭에 맞춰 줄어드는 칸(카드·굵은 글씨 묶음)에서 정해 둔 줄이 한 번 더 꺾이는 문제
-    // → 한 줄로 늘어놨을 때 폭 +2px 를 너비로 잡아 줌 (max-width:100% 라 좁은 폰에선 원래대로 줄바꿈)
-    const fitMob = () => document.querySelectorAll('[data-nbmob]').forEach(el => {
-      const box = [el, ...[...el.querySelectorAll('*')].filter(x => x.querySelector('br.mbr') && getComputedStyle(x).display.startsWith('inline-'))];
-      box.forEach(x => { x.style.width = ''; x.style.maxWidth = ''; });
-      box.reverse().forEach(x => {
-        const c = x.cloneNode(true); c.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;width:auto;max-width:none';
-        x.parentElement.append(c); const nat = c.getBoundingClientRect().width; c.remove();
-        // 글 폭에 딱 맞게 줄어든 칸만 (넓은 칸까지 잡으면 가운데 정렬이 왼쪽으로 쏠림)
-        if (x.getBoundingClientRect().width > nat + 1) return;
-        x.style.width = Math.ceil(nat) + 2 + 'px'; x.style.maxWidth = '100%';
+    // 사파리(아이폰 브라우저 전부·맥 사파리)에서만: 글 폭에 맞춰 줄어드는 칸에서 정해 둔 줄이 한 번 더 꺾이는 문제
+    // → 한 줄로 늘어놨을 때 폭 +2px 를 너비로 잡아 줌. 읽기/쓰기를 한꺼번에 해서 레이아웃 계산을 몇 번으로 줄임
+    const ua = navigator.userAgent, isWK = /AppleWebKit/.test(ua) && !/Chrome\/|Android/.test(ua);
+    const fitMob = () => {
+      const box = [];
+      document.querySelectorAll('[data-nbmob]').forEach(el => {
+        box.push(el);
+        el.querySelectorAll('*').forEach(x => { if (x.querySelector('br.mbr') && getComputedStyle(x).display.startsWith('inline-')) box.push(x); });
       });
-    });
-    if (document.querySelector('[data-nbmob]')) {
+      box.forEach(x => { x.style.width = ''; x.style.maxWidth = ''; });
+      const cur = box.map(x => x.getBoundingClientRect().width);
+      const cl = box.map(x => { const c = x.cloneNode(true); c.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;width:auto;max-width:none'; x.parentElement.append(c); return c; });
+      const nat = cl.map(c => c.getBoundingClientRect().width); cl.forEach(c => c.remove());
+      box.forEach((x, i) => {
+        if (cur[i] > nat[i] + 1) return; // 넓은 칸은 그대로 (가운데 정렬 쏠림 방지)
+        const inner = box.filter(y => y !== x && x.contains(y)).length; // 안쪽 칸이 2px씩 늘어난 만큼
+        x.style.width = Math.ceil(nat[i]) + 2 + inner * 2 + 'px'; x.style.maxWidth = '100%';
+      });
+    };
+    if (isWK && document.querySelector('[data-nbmob]')) {
       fitMob(); document.fonts && document.fonts.ready.then(fitMob);
-      let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fitMob, 150); });
+      // 스크롤할 때 주소창이 접히며 생기는 resize 는 무시, 가로폭이 바뀔 때만
+      let rt, lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(rt); rt = setTimeout(fitMob, 150); });
     }
     // 모바일 메뉴 한글: 글자를 나눠 네 글자 폭에 양쪽 정렬 ('소 개')
     document.querySelectorAll('.m-menu > a:not(.m-contact) small').forEach(s => {
