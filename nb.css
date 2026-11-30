@@ -2260,7 +2260,7 @@ br.mbr{display:none}
 @media (max-width:900px){html body .app-block h1,html body .app-block h2,html body .app-block h3{white-space:normal!important}html body .app-block h1 br,html body .app-block h2 br,html body .app-block h3 br{display:none}html body .app-block br.mbr{display:inline!important}}
 
 /* 소개 마지막 문구: 모바일에서 제목과 설명 사이 살짝 여백 */
-@media (max-width:900px){html body .app-block h2.start-kr + p{margin-top:14px!important}}
+@media (max-width:900px){html body .app-block[data-block-id="6adf1e2dd9946fa1aa1ce7ee"] h2.start-kr + p{margin-top:14px!important}}
 
 /* 메인 5건 카드 체크 문구: 모바일에서 한 줄 유지 */
 @media (max-width:900px){html body .app-block[data-block-id="6adf0fb60902346eb30ee5b8"] .assure .qa .a li{white-space:nowrap!important;font-size:clamp(13px,3.9vw,15px)!important}}
@@ -2281,3 +2281,5 @@ br.mbr{display:none}
 @media (max-width:900px){html body .app-block[data-block-id="6adf0fbb21796c93dd8ba8b7"] p b{white-space:nowrap!important;font-size:clamp(13px,4.4vw,16px)!important}}
 /* 메인 KIT 카드 설명: 모바일에서 정한 4줄 유지, 좁은 폰에선 글자만 살짝 작게 */
 @media (max-width:900px){html body .app-block[data-block-id="6adf0fc30902346eb30ee5f9"] p[data-nbmob]{font-size:clamp(13px,calc((100vw - 116px) * .058),16px)!important}}
+/* 모바일 메뉴 한글: '소 개'처럼 네 글자(프로젝트·문의하기) 폭에 맞춰 양쪽 정렬 */
+.m-menu small .mj{display:inline-flex;justify-content:space-between;width:3.46em}.m-menu small .mj i{font-style:normal}

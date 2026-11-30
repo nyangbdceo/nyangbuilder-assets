@@ -313,6 +313,13 @@
         }
       });
     }
+    // 모바일 메뉴 한글: 글자를 나눠 네 글자 폭에 양쪽 정렬 ('소 개')
+    document.querySelectorAll('.m-menu > a:not(.m-contact) small').forEach(s => {
+      const t = s.firstChild; if (!t || t.nodeType !== 3 || !t.nodeValue.trim()) return;
+      const box = document.createElement('span'); box.className = 'mj';
+      [...t.nodeValue.trim()].forEach(c => { const i = document.createElement('i'); i.textContent = c; box.append(i); });
+      t.replaceWith(box);
+    });
     // 클래스 오픈 알림 동의 문구: 모바일에서 '오픈' 빼고 한 줄로
     if (window.matchMedia('(max-width:900px)').matches) document.querySelectorAll('label.agree').forEach(l => l.childNodes.forEach(n => { if (n.nodeType === 3 && n.nodeValue.includes('오픈 안내')) n.nodeValue = n.nodeValue.replace('오픈 안내', '안내'); }));
     // 모바일 전용 줄바꿈: 문구에 || 를 쓰면 모바일에서만 줄이 바뀌고 PC에서는 아무것도 안 보임 (띄어쓰기도 안 생김)
