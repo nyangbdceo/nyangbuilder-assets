@@ -1448,7 +1448,7 @@ footer .brand:has(.line[src*="wordmark-cond"]) .tag{font-size:10px;letter-spacin
 @media (max-width:700px){
   .kt-grid{display:flex;grid-template-columns:none;max-width:none;gap:14px;margin:32px -16px 0;padding:0 16px 8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .kt-grid::-webkit-scrollbar{display:none}
-  .kt-grid .kt{flex:0 0 72%;scroll-snap-align:center}
+  .kt-grid .kt{flex:0 0 72%;scroll-snap-align:center;scroll-snap-stop:always}
 }
 /* 1편→10편+ 카드 모바일: 가운데 정렬 */
 @media (max-width:900px){.ten div{text-align:center}.ten strong{text-align:center}}
