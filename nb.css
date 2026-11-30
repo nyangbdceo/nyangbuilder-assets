@@ -2293,3 +2293,7 @@ br.mbr{display:none}
 @media (max-width:900px){html body .app-block[data-block-id="6adf0fb821796c93dd8ba888"] p.lead[data-nbmob]{font-size:clamp(13px,calc((100vw - 54px) * .0592),16.5px)!important}
 html body .app-block[data-block-id="6adf10aba0fe226093b0f780"] p.sub[data-nbmob]{font-size:clamp(13px,calc((100vw - 48px) * .0472),16px)!important}}
 @media (min-width:701px){.kt-grid .kt-dup{display:none!important}}
+/* 서비스 가격표(모바일): 추천 말풍선이 위 카드를 가리지 않게 */
+@media (max-width:900px){html body div[data-block-id="6adf1e010902346eb30f34ca"] .cards.svc > .best{margin:62px 0 0}}
+/* FAQ 아래 두 버튼 폭 맞춤 */
+.faq-board .faq-cta a{min-width:184px;justify-content:center}
