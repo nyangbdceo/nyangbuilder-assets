@@ -2281,3 +2281,5 @@ br.mbr{display:none}
 @media (max-width:900px){html body .app-block[data-block-id="6adf0fc30902346eb30ee5f9"] p[data-nbmob]{font-size:clamp(13px,calc((100vw - 116px) * .058),16px)!important}}
 /* 모바일 메뉴 한글: '소 개'처럼 네 글자(프로젝트·문의하기) 폭에 맞춰 양쪽 정렬 */
 .m-menu small .mj{display:inline-flex;justify-content:space-between;width:3.46em}.m-menu small .mj i{font-style:normal}
+/* 메인 첫 화면 모바일: 카톡 등 화면이 짧은 앱 브라우저에서도 위아래 여백 유지 */
+@media (max-width:900px){html body .hero:not(.sub-hero){min-height:max(100svh,780px)!important}}
